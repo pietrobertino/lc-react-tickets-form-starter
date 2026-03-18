@@ -2,15 +2,22 @@ import { useState } from "react";
 
 const TicketForm = () => {
 
-  const [name, setName] = useState("");
-  const [language, setLanguage] = useState("");
-  const [emergencyLevel, setEmergencyLevel] = useState("low");
-  const [updates, setUpdates] = useState(false);
-  const [description, setDescription] = useState("");
+  const [formData, setFormData] = useState({
+    name: "",
+    language: "",
+    urgency: "low",
+    updates: false,
+    description: ""
+  })
+
+  function handleInput(e) {
+
+  }
 
   function handleSubmit(e) {
     e.preventDefault()
-    console.log(name, language, emergencyLevel, updates, description)
+    console.log(formData)
+
   }
 
   return (
@@ -26,8 +33,11 @@ const TicketForm = () => {
             name="name"
             className="form-control"
             required
-            value={name}
-            onChange={e => setName(e.target.value)}
+            value={formData.name}
+            onChange={e => setFormData({
+              ...formData,
+              name: e.target.value
+            })}
           />
         </div>
 
@@ -37,8 +47,8 @@ const TicketForm = () => {
           <select
             name="language"
             className="form-select"
-            value={language}
-            onChange={e => setLanguage(e.target.value)}
+            value={formData.language}
+            onChange={e => setFormData({ ...formData, language: e.target.value })}
           >
             <option value="HTML">HTML</option>
             <option value="CSS">CSS</option>
@@ -60,8 +70,8 @@ const TicketForm = () => {
                 value="low"
                 id="urgencyLow"
                 className="form-check-input"
-                checked={emergencyLevel === "low"}
-                onChange={e => setEmergencyLevel(e.target.value)}
+                checked={formData.urgency === "low"}
+                onChange={e => setFormData({ ...formData, urgency: e.target.value })}
               />
               <label className="form-check-label" htmlFor="urgencyLow">Bassa</label>
             </div>
@@ -72,8 +82,8 @@ const TicketForm = () => {
                 value="medium"
                 id="urgencyMedium"
                 className="form-check-input"
-                checked={emergencyLevel === "medium"}
-                onChange={e => setEmergencyLevel(e.target.value)}
+                checked={formData.urgency === "medium"}
+                onChange={e => setFormData({ ...formData, urgency: e.target.value })}
 
 
               />
@@ -86,8 +96,8 @@ const TicketForm = () => {
                 value="high"
                 id="urgencyHigh"
                 className="form-check-input"
-                checked={emergencyLevel === "high"}
-                onChange={e => setEmergencyLevel(e.target.value)}
+                checked={formData.urgency === "high"}
+                onChange={e => setFormData({ ...formData, urgency: e.target.value })}
 
               />
               <label className="form-check-label" htmlFor="urgencyHigh">Alta</label>
@@ -102,8 +112,8 @@ const TicketForm = () => {
             name="updates"
             id="updates"
             className="form-check-input"
-            checked={updates}
-            onChange={() => setUpdates(!updates)}
+            checked={formData.updates}
+            onChange={() => setFormData({ ...formData, updates: !formData.updates })}
           />
           <label className="form-check-label" htmlFor="updates">Ricevi aggiornamenti sulla richiesta</label>
         </div>
@@ -116,8 +126,8 @@ const TicketForm = () => {
             className="form-control"
             rows="4"
             required
-            value={description}
-            onChange={e => setDescription(e.target.value)}
+            value={formData.description}
+            onChange={e => setFormData({ ...formData, description: e.target.value })}
           />
         </div>
 
