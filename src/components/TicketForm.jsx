@@ -1,24 +1,6 @@
-import { useState } from "react";
+const TicketForm = ({ formData, setFormData, handleInput, handleSubmit }) => {
 
-const TicketForm = () => {
 
-  const [formData, setFormData] = useState({
-    name: "",
-    language: "",
-    urgency: "low",
-    updates: false,
-    description: ""
-  })
-
-  function handleInput(e) {
-
-  }
-
-  function handleSubmit(e) {
-    e.preventDefault()
-    console.log(formData)
-
-  }
 
   return (
     <div className="container mt-4">
@@ -34,10 +16,7 @@ const TicketForm = () => {
             className="form-control"
             required
             value={formData.name}
-            onChange={e => setFormData({
-              ...formData,
-              name: e.target.value
-            })}
+            onChange={e => handleInput(e)}
           />
         </div>
 
@@ -48,7 +27,7 @@ const TicketForm = () => {
             name="language"
             className="form-select"
             value={formData.language}
-            onChange={e => setFormData({ ...formData, language: e.target.value })}
+            onChange={e => handleInput(e)}
           >
             <option value="HTML">HTML</option>
             <option value="CSS">CSS</option>
@@ -71,7 +50,7 @@ const TicketForm = () => {
                 id="urgencyLow"
                 className="form-check-input"
                 checked={formData.urgency === "low"}
-                onChange={e => setFormData({ ...formData, urgency: e.target.value })}
+                onChange={e => handleInput(e)}
               />
               <label className="form-check-label" htmlFor="urgencyLow">Bassa</label>
             </div>
@@ -83,7 +62,7 @@ const TicketForm = () => {
                 id="urgencyMedium"
                 className="form-check-input"
                 checked={formData.urgency === "medium"}
-                onChange={e => setFormData({ ...formData, urgency: e.target.value })}
+                onChange={e => handleInput(e)}
 
 
               />
@@ -97,7 +76,7 @@ const TicketForm = () => {
                 id="urgencyHigh"
                 className="form-check-input"
                 checked={formData.urgency === "high"}
-                onChange={e => setFormData({ ...formData, urgency: e.target.value })}
+                onChange={e => handleInput(e)}
 
               />
               <label className="form-check-label" htmlFor="urgencyHigh">Alta</label>
@@ -113,7 +92,7 @@ const TicketForm = () => {
             id="updates"
             className="form-check-input"
             checked={formData.updates}
-            onChange={() => setFormData({ ...formData, updates: !formData.updates })}
+            onChange={(e) => handleInput(e)}
           />
           <label className="form-check-label" htmlFor="updates">Ricevi aggiornamenti sulla richiesta</label>
         </div>
@@ -127,7 +106,7 @@ const TicketForm = () => {
             rows="4"
             required
             value={formData.description}
-            onChange={e => setFormData({ ...formData, description: e.target.value })}
+            onChange={e => handleInput(e)}
           />
         </div>
 
